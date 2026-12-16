@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple task manager that saves tasks in your browser.">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <p class="eyebrow">STAY FOCUSED</p>
+      <h1>My To-Do List</h1>
+      <p class="subtitle">Small steps make big progress.</p>
+    </header>
+
+    <form id="task-form" class="task-form">
+      <label class="sr-only" for="task-input">Enter a task</label>
+      <input id="task-input" type="text" placeholder="What needs to be done?" maxlength="120" autocomplete="off">
+      <button type="submit" class="add-button">Add task</button>
+    </form>
+
+    <section class="task-panel" aria-label="Task manager">
+      <div class="toolbar">
+        <p id="task-counter" class="counter" aria-live="polite">0 tasks left</p>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Your tasks"></ul>
+
+      <div class="panel-footer">
+        <span id="total-counter">0 total tasks</span>
+        <button type="button" id="clear-completed" class="clear-button">Clear completed</button>
+      </div>
+    </section>
+    <p class="storage-note"><span aria-hidden="true">●</span> Your tasks are saved in this browser.</p>
+  </main>
+</body>
+</html>
